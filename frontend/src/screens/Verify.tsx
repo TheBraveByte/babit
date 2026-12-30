@@ -31,8 +31,8 @@ const checks: { key: keyof VResp; label: string; desc: string }[] = [
   },
   {
     key: "anchored",
-    label: "External anchor",
-    desc: "An independent timestamp confirms when the receipt was recorded",
+    label: "Session anchor",
+    desc: "The receipt matches the Merkle root stored for its session",
   },
 ];
 
@@ -99,7 +99,7 @@ export function Verify() {
     <div className="space-y-6">
       <PageHeader
         title="Verify a receipt"
-        description="Verify it yourself. Recompute a receipt's cryptographic proofs against the notary's public key and its external anchor, right here in your browser."
+        description="Verify it yourself. Recompute a receipt's cryptographic proofs against the notary's public key and its session anchor, right here in your browser."
       />
       <Card className="animate-float-up">
         <div className="space-y-5">

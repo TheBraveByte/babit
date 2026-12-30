@@ -18,17 +18,18 @@ const CONTROLS = [
   {
     Icon: IconShieldCheck,
     title: "Tamper evidence",
-    body: "Ed25519 signatures and Merkle roots anchor every batch. Any modification to a past event invalidates the root and fails verification.",
+    body: "Each event has an Ed25519 signature, and each session a Merkle root, kept in the babit database. A changed event no longer matches and fails the check.",
   },
 ];
 
 const STATUS = [
-  { label: "SOC 2 Type II", state: "In progress" },
-  { label: "Audit log export", state: "Available" },
-  { label: "httpOnly cookie auth", state: "Available" },
   { label: "Ed25519 signatures", state: "Available" },
-  { label: "Merkle anchoring", state: "Available" },
-  { label: "SSO / SAML", state: "Planned" },
+  { label: "Merkle root for each session", state: "Available" },
+  { label: "Receipt download", state: "Available" },
+  { label: "httpOnly cookie auth", state: "Available" },
+  { label: "Anchoring in a public log", state: "Not built" },
+  { label: "SSO / SAML", state: "Not built" },
+  { label: "Independent security audit", state: "Not done" },
 ];
 
 export function SecurityPage() {
@@ -41,10 +42,10 @@ export function SecurityPage() {
       <main className="pt-20">
         <Section id="security-top" tone="base">
           <SectionHeader
-            eyebrow="Security & compliance"
+            eyebrow="Security"
             align="center"
-            title="Cryptographically bound. Independently auditable."
-            lead="Babit is built on signatures, Merkle roots, and delegation chains. Here is what is in place today and what is in progress."
+            title="What protects a receipt."
+            lead="Babit is built on signatures, Merkle roots, and delegation chains. It is an early project. Here is what works today and what is missing."
           />
         </Section>
 
@@ -67,11 +68,7 @@ export function SecurityPage() {
         </Section>
 
         <Section id="security-status" tone="raised">
-          <SectionHeader
-            eyebrow="Compliance status"
-            align="center"
-            title="What is ready, what is next."
-          />
+          <SectionHeader eyebrow="Status" align="center" title="What works and what is missing." />
           <div className="mt-12 max-w-2xl mx-auto">
             <div className="space-y-3">
               {STATUS.map((s) => (
@@ -106,9 +103,9 @@ export function SecurityPage() {
 
         <Section id="security-cta" tone="base">
           <div className="max-w-2xl mx-auto text-center">
-            <h3 className="type-h2 mb-4">Need a security review?</h3>
+            <h3 className="type-h2 mb-4">Found a problem?</h3>
             <p className="type-body mb-8">
-              We can share architecture diagrams, threat models, and the signing key custody flow.
+              The source is public. The contact page says where to report it.
             </p>
             <Link
               to="/contact"
@@ -116,7 +113,7 @@ export function SecurityPage() {
               style={{ backgroundColor: "var(--brand-accent)", color: "var(--surface)" }}
             >
               <IconCheck className="w-4 h-4" />
-              Contact us
+              Contact
             </Link>
           </div>
         </Section>

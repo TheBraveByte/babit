@@ -27,7 +27,7 @@ const PAGE_SIZE = 50;
 const ANCHOR_KIND_LABEL: Record<string, string> = {
   KIND_UNSPECIFIED: "Unspecified",
   KIND_RFC3161_TSA: "RFC 3161 TSA",
-  KIND_TRANSPARENCY_LOG: "Transparency Log",
+  KIND_TRANSPARENCY_LOG: "babit database",
   KIND_PUBLIC_CHAIN: "Public Chain",
 };
 
@@ -116,7 +116,7 @@ export function Sessions() {
     <div className="space-y-6">
       <PageHeader
         title="Sessions"
-        description="Capture sessions bind executed actions to a root grant and seal them under an external anchor. Click a session to inspect its anchor."
+        description="Capture sessions bind executed actions to a root grant and seal them under a Merkle root. Click a session to inspect its anchor."
       />
 
       {error && <ErrorBox message={error} />}
@@ -159,7 +159,7 @@ export function Sessions() {
                   className="text-xs font-semibold uppercase tracking-wide"
                   style={{ color: "var(--fg)" }}
                 >
-                  External Anchor
+                  Session anchor
                 </span>
                 {anchorLoading ? (
                   <span className="text-xs" style={{ color: "var(--muted)" }}>
@@ -212,7 +212,7 @@ export function Sessions() {
             <EmptyState
               icon={<IconLayers className="w-5 h-5" />}
               title="No sessions recorded yet"
-              description="Open a capture session to bind agent actions to a root grant and seal them under an external anchor."
+              description="Open a capture session to bind agent actions to a root grant and seal them under a Merkle root."
             />
           ) : (
             <>

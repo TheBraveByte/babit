@@ -24,7 +24,7 @@ PlanetScale, Tailscale, WorkOS.
    sidebar, and breadcrumbs. Delegation renders as an indented tree or breadcrumb:
    principal to agent to sub-agent.
 7. The verify screen is a vertical checklist: one row per check (signature, hash chain,
-   Merkle proof, external anchor, delegation authority), each with a status icon, a
+   Merkle proof, session anchor, delegation authority), each with a status icon, a
    one-line monospace evidence string, and an expandable raw payload, ending in a
    single decisive verdict badge. Pair a human-readable view with a raw signed-JSON pane.
 

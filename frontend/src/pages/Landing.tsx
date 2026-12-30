@@ -6,7 +6,6 @@ import { ProductPreview } from "./landing/ProductPreview";
 import { SectionApiSnippet } from "./landing/SectionApiSnippet";
 import { SectionAuthorityChain } from "./landing/SectionAuthorityChain";
 import { SectionBuiltForEngineers } from "./landing/SectionBuiltForEngineers";
-import { SectionGlobalAnchor } from "./landing/SectionGlobalAnchor";
 import { SectionHowItWorks } from "./landing/SectionHowItWorks";
 import { SectionOfflineEvidence } from "./landing/SectionOfflineEvidence";
 import { SectionReceiptCenterpiece } from "./landing/SectionReceiptCenterpiece";
@@ -30,7 +29,6 @@ export function Landing() {
         <SectionAuthorityChain />
         <SectionReceiptCenterpiece />
         <SectionVerifyRecord />
-        <SectionGlobalAnchor />
         <SectionBuiltForEngineers />
         <SectionApiSnippet />
         <SectionWhoItsFor />

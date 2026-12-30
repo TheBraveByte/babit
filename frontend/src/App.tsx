@@ -12,7 +12,6 @@ import { DashboardLayout } from "@/pages/dashboard/DashboardLayout";
 // Eager: landing + auth are the entry surfaces, kept in the initial bundle.
 import { Landing } from "@/pages/Landing";
 import { NotFound } from "@/pages/NotFound";
-import { PricingPage } from "@/pages/PricingPage";
 import { ProfilePage } from "@/pages/ProfilePage";
 import { SecurityPage } from "@/pages/SecurityPage";
 
@@ -94,7 +93,6 @@ export function App() {
   if (route === "/forgot-password") return <ForgotPassword />;
   if (route === "/security") return <SecurityPage />;
   if (route === "/contact") return <ContactPage />;
-  if (route === "/pricing") return <PricingPage />;
   if (route === "/api" || route === "/docs/api") {
     return (
       <Boundary>

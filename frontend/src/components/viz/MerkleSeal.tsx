@@ -4,7 +4,7 @@ import { prefersReducedMotion, vizPalette } from "./tokens";
 /**
  * MerkleSeal — depicts babit's real inclusion proof (Proof model):
  * leaf events (content_hash) hash pairwise up a Merkle tree to a single merkle_root,
- * which is anchored to a transparency log (Anchor). It then demonstrates tamper-evidence:
+ * which is stored as the session anchor (Anchor). It then demonstrates tamper-evidence:
  * one leaf is mutated → the changed hash propagates up its merkle_path → the merkle_root
  * no longer matches the anchored root → verification fails → resets to the sealed state.
  * Ties to GET /v1/events/{id}:proof and POST /v1/proofs:verify.
@@ -202,7 +202,7 @@ export function MerkleSeal({ className = "" }: { className?: string }) {
       const rootBad = tamperLeaf >= 0 && breach >= 3 && resetMix < 1;
       node(root, 907, rootBad, failColor(3, tamperLeaf >= 0), true);
 
-      // Anchor node (transparency log) — verification passes/fails here.
+      // Anchor node (stored session root) — verification passes/fails here.
       const anchorBad = tamperLeaf >= 0 && breach >= 4 && resetMix < 1;
       roundRect(ctx, anchor.x, anchor.y, NODE_W, NODE_H, 6);
       ctx.fillStyle = anchorBad ? mix(p.failed, p.surface, 0.86) : p.surface;

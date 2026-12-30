@@ -4,7 +4,7 @@ import { Section, SectionHeader } from "./Section";
 const LANGUAGES = [
   {
     label: "cURL",
-    code: `curl -X POST https://api.babit.dev/v1/capture/events \\
+    code: `curl -X POST $BABIT_URL/v1/capture/events \\
   -H "Authorization: Bearer $TOKEN" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -25,7 +25,7 @@ res, err := client.RecordAction(ctx, &ledgerv1.RecordActionRequest{
   {
     label: "Python",
     code: `requests.post(
-    "https://api.babit.dev/v1/capture/events",
+    f"{babit_url}/v1/capture/events",
     headers={"Authorization": f"Bearer {token}"},
     json={
         "session_id": "BAL-973396",
@@ -99,7 +99,7 @@ export function SectionApiSnippet() {
         </div>
 
         <p className="mt-6 text-center type-body">
-          No SDK. No hand-waving. Just an HTTP call and a signature.
+          No SDK needed. Set the URL to your own babit server.
         </p>
       </div>
     </Section>

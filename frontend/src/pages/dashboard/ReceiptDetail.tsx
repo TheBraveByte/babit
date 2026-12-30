@@ -197,7 +197,7 @@ export function ReceiptDetail({ proof, onBack }: { proof: Proof; onBack: () => v
         </div>
       </Card>
       {proof.anchor && (
-        <Card title="External anchor" subtitle="Independent timestamp anchoring the ledger root.">
+        <Card title="Session anchor" subtitle="The Merkle root stored for this session.">
           <div className="-mt-1">
             <Row label="Kind" value={proof.anchor.kind} mono={false} />
             <Row label="Anchored at" value={proof.anchor.anchored_at} />
