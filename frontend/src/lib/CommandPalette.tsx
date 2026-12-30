@@ -77,7 +77,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       id: "nav-sessions",
       category: "Navigation",
       title: "Sessions",
-      subtitle: "Inspect a capture session's external anchor",
+      subtitle: "Inspect a capture session's anchor",
       icon: <IconLayers className="w-4 h-4 text-[color:var(--muted)]" />,
       action: () => {
         navigate("/dashboard/sessions");

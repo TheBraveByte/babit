@@ -23,7 +23,6 @@ export function Nav() {
     { label: "Who it's for", href: "/#who" },
     { label: "Developers", href: "/#developers" },
     { label: "Security", href: "/security" },
-    { label: "Pricing", href: "/pricing" },
   ];
 
   return (
@@ -87,7 +86,7 @@ export function Nav() {
                 className="hidden sm:inline-flex px-3.5 py-1.5 text-[13px] font-medium rounded-pill hover:opacity-90 transition-opacity cursor-pointer"
                 style={{ backgroundColor: "var(--fg)", color: "var(--bg)" }}
               >
-                Start free
+                Try the console
               </button>
             </>
           )}
@@ -172,7 +171,7 @@ export function Nav() {
                   className="w-full text-center py-2.5 text-[14px] rounded-babit font-medium"
                   style={{ backgroundColor: "var(--fg)", color: "var(--bg)" }}
                 >
-                  Start free
+                  Try the console
                 </button>
               </>
             )}

@@ -26,7 +26,7 @@ export function Footer() {
               </span>
             </div>
             <p className="text-xs leading-relaxed max-w-xs" style={{ color: "var(--muted)" }}>
-              Proof that your agents behaved. Signed, sealed, and auditable.
+              Signed receipts for what an AI agent did. An early project by one developer.
             </p>
           </div>
           <div className="space-y-3">
@@ -51,11 +51,6 @@ export function Footer() {
                 <a href="/#receipt" className="hover:text-[var(--fg)] transition-colors">
                   The receipt
                 </a>
-              </li>
-              <li>
-                <Link to="/pricing" className="hover:text-[var(--fg)] transition-colors">
-                  Pricing
-                </Link>
               </li>
               <li>
                 <Link to="/login" className="hover:text-[var(--fg)] transition-colors">
@@ -109,7 +104,7 @@ export function Footer() {
             <ul className="space-y-2" style={{ color: "var(--muted)" }}>
               <li>
                 <Link to="/security" className="hover:text-[var(--fg)] transition-colors">
-                  Security & compliance
+                  Security
                 </Link>
               </li>
               <li>

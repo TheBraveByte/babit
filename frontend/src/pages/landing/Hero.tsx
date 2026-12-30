@@ -84,7 +84,7 @@ export function Hero() {
               className="w-1.5 h-1.5 rounded-full"
               style={{ backgroundColor: "var(--brand-accent)" }}
             />
-            Built on Solari cloud browsers
+            Early project, built on Solari cloud browsers
           </a>
           <h1
             className="font-medium tracking-[-0.035em] leading-[1.05]"
@@ -105,7 +105,7 @@ export function Hero() {
             }}
           >
             When an AI agent clicks, runs code, or moves money, babit notarizes who gave permission
-            and what happened. No trust needed. Just proof.
+            and what happened, in a receipt that can be checked later.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <button
@@ -117,7 +117,7 @@ export function Hero() {
                 boxShadow: "0 0 24px color-mix(in srgb, var(--brand-accent) 30%, transparent)",
               }}
             >
-              Start free
+              Try the console
             </button>
             <a
               href={docsUrl}

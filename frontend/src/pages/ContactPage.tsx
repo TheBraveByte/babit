@@ -1,21 +1,21 @@
-import { useState } from "react";
-import { Button, Field, TextArea, TextInput } from "@/lib/ui";
 import { Footer } from "./landing/Footer";
 import { Nav } from "./landing/Nav";
 import { Section, SectionHeader } from "./landing/Section";
 
+const ROUTES = [
+  {
+    label: "Report a bug or ask a question",
+    text: "Open an issue on GitHub",
+    href: "https://github.com/TheBraveByte/babit/issues",
+  },
+  {
+    label: "Write to the developer",
+    text: "yusuf.foldlabs.pro",
+    href: "https://yusuf.foldlabs.pro/about#contact",
+  },
+];
+
 export function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // In production this would POST to /v1/contact or an email service.
-    // For now we show a confirmation.
-    setSubmitted(true);
-  };
-
   return (
     <div
       className="min-h-screen font-sans"
@@ -27,51 +27,34 @@ export function ContactPage() {
           <SectionHeader
             eyebrow="Contact"
             align="center"
-            title="Talk to us."
-            lead="Questions about security, pricing, or deployment. We respond within one business day."
+            title="Get in touch."
+            lead="babit is a personal project, built by one developer."
           />
 
-          <div className="mt-12 max-w-md mx-auto">
-            {submitted ? (
-              <div
-                className="p-8 text-center"
-                style={{
-                  backgroundColor: "var(--surface)",
-                  border: "1px solid var(--border-subtle)",
-                  borderRadius: "4px",
-                }}
-              >
-                <h3 className="type-h3 mb-2">Thanks.</h3>
-                <p className="type-body" style={{ color: "var(--muted)" }}>
-                  We will get back to you shortly.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <Field label="Email">
-                  <TextInput
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                  />
-                </Field>
-                <Field label="Message">
-                  <TextArea
-                    required
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="What do you need?"
-                    rows={5}
-                  />
-                </Field>
-                <Button type="submit" variant="brand" size="lg" className="w-full">
-                  Send message
-                </Button>
-              </form>
-            )}
-          </div>
+          <ul className="mt-12 max-w-md mx-auto space-y-3">
+            {ROUTES.map((r) => (
+              <li key={r.href}>
+                <a
+                  href={r.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="block p-5 transition-opacity hover:opacity-80"
+                  style={{
+                    backgroundColor: "var(--surface)",
+                    border: "1px solid var(--border-subtle)",
+                    borderRadius: "4px",
+                  }}
+                >
+                  <span className="block text-sm" style={{ color: "var(--muted)" }}>
+                    {r.label}
+                  </span>
+                  <span className="block mt-1 font-medium" style={{ color: "var(--fg)" }}>
+                    {r.text} ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Section>
       </main>
       <Footer />

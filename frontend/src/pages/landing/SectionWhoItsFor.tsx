@@ -14,7 +14,7 @@ const SECTORS = [
   {
     sector: "Healthcare",
     agentDoes: "Touches patient records.",
-    benefit: "Tied to a real clinician, not a black box.",
+    benefit: "Tied to the person who allowed it.",
   },
   {
     sector: "Software teams",
@@ -24,12 +24,12 @@ const SECTORS = [
   {
     sector: "Legal and audit",
     agentDoes: "Reviews contracts at 3am.",
-    benefit: "Still verifiable in 2035.",
+    benefit: "The receipt can be checked without the server.",
   },
   {
     sector: "Public sector",
     agentDoes: "Decides who gets benefits.",
-    benefit: "Explicit, revocable, court-ready.",
+    benefit: "Explicit permission that can be revoked.",
   },
 ];
 
@@ -38,8 +38,8 @@ export function SectionWhoItsFor() {
     <Section id="who">
       <SectionHeader
         eyebrow="Who it's for"
-        title="Industries that can't take 'the agent did it' as an answer."
-        lead="For teams that answer to regulators, auditors, customers, or courts."
+        title="Where a signed receipt could help."
+        lead="Examples of what babit is designed for. It is an early project and none of these use it yet."
       />
 
       <CardGrid cols={3} className="mt-14">

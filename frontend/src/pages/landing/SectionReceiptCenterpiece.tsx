@@ -7,8 +7,8 @@ export function SectionReceiptCenterpiece() {
       <SectionHeader
         eyebrow="The receipt"
         align="center"
-        title="A receipt you can take to court."
-        lead="What happened, who said yes, and the proof underneath. In plain English and in math."
+        title="A receipt you can check yourself."
+        lead="What happened, who said yes, and the proof underneath. In plain English, with the signature under it."
       />
 
       <div className="mt-14">

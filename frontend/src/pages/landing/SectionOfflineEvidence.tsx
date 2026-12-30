@@ -17,21 +17,21 @@ export function SectionOfflineEvidence() {
           <div className="grid lg:grid-cols-2 gap-14 items-center">
             <div>
               <p className="type-eyebrow" style={{ color: "var(--brand-accent)" }}>
-                Trust no one
+                Public key
               </p>
               <h2 className="type-h2 mt-4" style={{ color: "var(--dark-section-fg)" }}>
-                Witnessed outside babit.
+                Check it with the public key.
               </h2>
               <p className="type-lead mt-5" style={{ color: "var(--dark-section-muted)" }}>
-                We publish the notary public key in the console. Verify receipts without trusting
-                us.
+                The console shows the notary public key. With it and a receipt, anyone can check the
+                signature.
               </p>
               <div
                 className="mt-8 flex items-center gap-2 text-[12px] font-mono"
                 style={{ color: "var(--dark-section-muted)" }}
               >
                 <span style={{ color: "var(--brand-accent)" }}>→</span>
-                <span>No special access · anyone can audit</span>
+                <span>A receipt and the key are enough</span>
               </div>
             </div>
 
@@ -70,7 +70,7 @@ export function SectionOfflineEvidence() {
         <SectionHeader
           eyebrow="Offline verification"
           title="Proof without the server."
-          lead="A receipt has everything. Verify it offline, years later, without us."
+          lead="A receipt holds what the check needs, so it runs without the babit server."
         />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -108,7 +108,7 @@ export function SectionOfflineEvidence() {
               },
               {
                 title: "Verify anywhere",
-                body: "Check signatures and chain integrity without calling babit. The math is public.",
+                body: "Check the signature and the chain without calling babit.",
               },
             ].map((p) => (
               <LandingCard key={p.title} className="space-y-2">

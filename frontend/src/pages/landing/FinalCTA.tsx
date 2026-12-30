@@ -37,7 +37,7 @@ export function FinalCTA() {
               className="rounded-pill px-5 py-2.5 text-[15px] font-medium transition-opacity cursor-pointer hover:opacity-90"
               style={{ backgroundColor: "var(--dark-section-fg)", color: "var(--dark-section-bg)" }}
             >
-              Get started free
+              Try the console
             </button>
             <button
               onClick={() => navigate("/contact")}
@@ -47,7 +47,7 @@ export function FinalCTA() {
                 border: "1px solid var(--dark-section-border)",
               }}
             >
-              <span>Talk to us</span>
+              <span>Contact</span>
             </button>
             <a
               href={docsUrl}
