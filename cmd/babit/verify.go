@@ -35,7 +35,7 @@ func verifyCmd() *cobra.Command {
 			printCheck(out, "signature valid", res.SignatureValid)
 			printCheck(out, "hash chain intact", res.ContentIntact)
 			printCheck(out, "merkle proof valid", res.Included)
-			printCheck(out, "external anchor valid", res.Anchored)
+			printCheck(out, "session anchor valid", res.Anchored)
 			printCheck(out, "delegation authority valid", res.AuthorityValid)
 			if res.Verdict {
 				fmt.Fprintln(out, "\nVERDICT: VERIFIED")

@@ -3,17 +3,10 @@
 > **Product:** a cryptographic chain-of-custody for AI-agent actions. Every action an
 > agent takes on Solari (browser, sandbox, desktop) is captured, tied to a signed
 > human-to-agent-to-sub-agent delegation chain, hash-linked into an append-only log,
-> committed to a Merkle root and external anchor, and independently verifiable offline —
-> designed to produce court-ready, machine-verifiable evidence for regulated environments.
-
-## How to get these into Excalidraw
-
-Every diagram below is Mermaid. In Excalidraw: **top-left menu → "Open" is not needed** —
-use the command palette (`Ctrl/Cmd+P`) → **"Mermaid to Excalidraw"**, or the
-[mermaid-to-excalidraw playground](https://mermaid-to-excalidraw.vercel.app/), paste a
-block, and it drops editable shapes onto the canvas. Do the four blocks on four frames.
-
----
+> committed to a Merkle root, and verifiable offline.
+>
+> **Status:** an early project. The Merkle roots are kept in babit's own database.
+> Publishing them in an external log is not built.
 
 ## 1. System context (C4 level 1)
 
@@ -35,7 +28,7 @@ flowchart LR
     DK[Desktop / VNC]:::ext
   end
 
-  ANCHOR[[External trust anchor<br/>TSA / transparency log / chain]]:::ext
+  ANCHOR[(Anchor record<br/>in the babit database)]:::store
 
   H -->|delegates authority| GW
   AG -->|acts through interceptor| SOLARI
@@ -57,10 +50,10 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph EDGE["Edge"]
-    GW["API Gateway<br/>(grpc-gateway)<br/>authn · rate-limit · REST↔gRPC"]:::core
+    GW["API Gateway<br/>(grpc-gateway)<br/>authn · REST↔gRPC"]:::core
   end
 
-  subgraph SERVICES["gRPC services (internal mTLS)"]
+  subgraph SERVICES["gRPC services"]
     DEL["DelegationService<br/>issue / verify / revoke grants"]:::svc
     CAP["CaptureService<br/>begin · record · end session"]:::svc
     NOT["NotaryService<br/>hash-link · sign · Merkle · anchor"]:::svc
@@ -78,7 +71,7 @@ flowchart TB
   subgraph ADAPTERS["internal/adapters"]
     SOL["solari client<br/>browser · sandbox · desktop"]:::adp
     STORE["WORM store<br/>events + blobs"]:::adp
-    ANC["anchor client<br/>TSA / CT / chain"]:::adp
+    ANC["anchor store<br/>Merkle root per session"]:::adp
   end
 
   GW --> DEL & CAP & LED & REP & VER
@@ -97,7 +90,7 @@ flowchart TB
   classDef adp fill:#f0f0f0,stroke:#777;
 ```
 
-**Layering (proto-first, contract-down).** See [code-layer-design.md](./code-layer-design.md).
+**Layering (proto-first, contract-down).**
 
 ```
 proto/ (contract)  →  cmd/gateway (grpc-gateway)  →  internal/<service> (gRPC)
@@ -119,7 +112,7 @@ sequenceDiagram
   participant C as CaptureService
   participant N as NotaryService
   participant L as Ledger (WORM)
-  participant X as External anchor
+  participant X as Anchor record (babit database)
 
   H->>D: IssueRootGrant(principal, scope)
   D-->>H: root Grant (signed)
@@ -174,24 +167,10 @@ sequenceDiagram
 |---|---|
 | `chain_intact` | Was the log tampered with? (prev_hash links unbroken) |
 | `signature_valid` | Did our notary actually seal this event? |
-| `anchored` | Was the Merkle root committed externally, so we can't backdate? |
+| `anchored` | Does the event match the Merkle root stored for its session? It doesn't rule out backdating, because babit keeps the root itself. |
 | `authority_valid` | Did a real human authorize this exact agent for this exact action? |
 
 ---
-
-## 5. Excalidraw layout hints (if you place boxes by hand)
-
-Four frames, left→right: **Context → Containers → Capture flow → Verify flow.**
-
-| Frame | Key shapes | Emphasis |
-|---|---|---|
-| Context | 3 actors (left), NAL box (center), Solari + Anchor (right) | one arrow loop: delegate → act → record → verify |
-| Containers | Gateway on top, 6 service pills, core (yellow) + adapters (grey) rows | color = layer; arrows only downward |
-| Capture flow | vertical swimlanes per participant | highlight the `Notarize` → `append` → `anchor` band |
-| Verify flow | 2 lanes (verifier, us) | callout: "verifiable offline" on the Proof arrow |
-
-Palette: core `#dfe9ff`, services `#eaf1ff`, domain `#fff2d8`, adapters `#f0f0f0`,
-stores `#e6f6e6`, external `#f4f4f4`.
 
 ## Repository layout
 
@@ -202,7 +181,7 @@ db/                       migrations, sqlc queries, event store
 internal/core/            domain logic: signing, Merkle trees, canon, ids, clock
 internal/ports/           shared interfaces
 internal/service/         gRPC service implementations
-internal/adapters/        Solari client, Postgres store, anchor clients
+internal/adapters/        Solari client, Postgres store, anchor store
 internal/interceptor/     browser/sandbox notarization of Solari actions
 internal/receipt/         portable receipt and offline verification
 internal/errs/            typed domain errors mapped to gRPC status
