@@ -10,8 +10,8 @@ const ROUTES = [
   },
   {
     label: "Write to the developer",
-    text: "yusuf.foldlabs.pro",
-    href: "https://yusuf.foldlabs.pro/about#contact",
+    text: "thebravebyte.pages.dev",
+    href: "https://thebravebyte.pages.dev/about#contact",
   },
 ];
 
