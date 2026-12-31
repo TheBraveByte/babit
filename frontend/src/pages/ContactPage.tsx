@@ -10,8 +10,8 @@ const ROUTES = [
   },
   {
     label: "Write to the developer",
-    text: "thebravebyte.pages.dev",
-    href: "https://thebravebyte.pages.dev/about#contact",
+    text: "akinleye.dev",
+    href: "https://akinleye.dev/about#contact",
   },
 ];
 
